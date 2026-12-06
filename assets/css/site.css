@@ -388,3 +388,70 @@ footer>.wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 /* ---------- fixes: narrow phones, tap targets ---------- */
 @media (max-width:340px){.price-now{font-size:100px}}
 footer .legal a{display:inline-block;padding:10px 0}
+
+/* ---------- 2026-12: funnel for ads — for whom, write-offs, UAH price ---------- */
+.hero h1.long{font-size:clamp(54px,6vw,116px);line-height:.92}
+.kicker{display:inline-block;background:var(--cell);color:var(--ink);font-weight:600;font-size:15px;padding:4px 12px;margin-bottom:18px}
+.mini-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:clamp(32px,4vw,56px)}
+.mini-cta span{color:var(--on-ink-2);font-size:15px}
+.on-paper .mini-cta span{color:var(--on-paper-2)}
+
+.for{padding-block:var(--gap)}
+.dish-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(32px,4vw,60px)}
+.dish{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:10px}
+.dish-kind{align-self:flex-start;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600;padding:3px 10px}
+.dish-name{font:800 clamp(30px,2.6vw,42px)/1 var(--display);margin-bottom:6px}
+.dish-row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--grid-paper);padding-top:8px;font-size:16px}
+.dish-row span{color:var(--on-paper-2)}
+.dish-row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dish-fc{margin-top:auto;display:flex;align-items:baseline;gap:8px;padding:8px 12px;font-weight:600;font-size:15px}
+.dish-fc b{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.dish-fc.ok{background:#dcefdc;color:#1c5c26}
+.dish-fc.warn{background:var(--cell);color:var(--ink)}
+.dish-fc.bad{background:#fbdcd2;color:#8d2710}
+.for-note{margin-top:22px;max-width:52em;color:var(--on-paper-2);font-size:16px}
+
+.oblik{padding-block:var(--gap);background:var(--ink)}
+.ob-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(32px,4vw,60px)}
+.ob{background:var(--ink-2);box-shadow:inset 0 0 0 1px var(--grid-ink);padding:clamp(20px,2.6vw,40px);display:flex;flex-direction:column;gap:12px}
+.ob h3{font:800 clamp(36px,3.4vw,56px)/1 var(--display)}
+.ob p{color:var(--on-ink-2);max-width:34em}
+.ob .ob-num{margin-top:auto;padding-top:14px;border-top:1px solid var(--grid-ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ob-num b{font:800 clamp(44px,4.4vw,72px)/1 var(--display);color:var(--cell);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ob-num span{font-size:15px}
+
+.how{padding-block:var(--gap)}
+.approx{font-size:.6em;margin-right:.06em;vertical-align:.18em}
+.price-fx{color:var(--on-ink-2);font-size:15px;margin-top:6px;max-width:34em}
+
+@media (max-width:1023px){
+  .dish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ob-grid{grid-template-columns:minmax(0,1fr)}
+  .hero h1.long{font-size:clamp(46px,11.2vw,92px)}
+}
+@media (max-width:767px){
+  :root{--gap:72px}
+  .title{font-size:clamp(46px,12vw,72px)}
+  .leak-list h3{font-size:clamp(38px,10vw,60px)}
+  .mini-cta .btn{width:100%}
+}
+@media (max-width:767px){
+  .dish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dish{padding:14px;gap:6px}
+  .dish-kind{font-size:13px;padding:2px 8px}
+  .dish-name{font-size:26px;margin-bottom:2px}
+  .dish-row{flex-direction:column;gap:0;padding-top:6px;font-size:15px}
+  .dish-row span{font-size:13px}
+  .dish-fc{flex-wrap:wrap;gap:0 6px;padding:6px 10px;font-size:14px}
+  .dish-fc b{font-size:28px}
+}
+@media (max-width:767px){
+  .leak-pic{display:none}
+  .sheet-stack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding:0 var(--m) 14px;scroll-padding-inline:var(--m);scrollbar-width:thin}
+  .sheet-stack .sheet{flex:0 0 86%;scroll-snap-align:start}
+  .sheet ul{display:none}
+  .app-sheet .sheet-ui{padding:16px}
+  .phone{width:min(100%,230px)}
+  .swipe-hint{display:block}
+}
+.swipe-hint{display:none;margin-top:10px;font-size:15px;color:var(--on-paper-2)}

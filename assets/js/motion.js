@@ -208,7 +208,7 @@ function calculator() {
 }
 
 // ---------- reveals ----------
-const REVEAL = '.lead,.calc-in>*,.calc-out,.leak-list li,.value .wrap>*,.fit>*,.steps li,.recap-list li,.price-now,.price-sub,#orderForm,.faq details,.final p,.final .btn';
+const REVEAL = '.lead,.calc-in>*,.calc-out,.leak-list li,.value .wrap>*,.fit>*,.dish,.ob,.mini-cta,.for-note,.steps li,.recap-list li,.price-now,.price-sub,#orderForm,.faq details,.final p,.final .btn';
 function reveals() {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -244,7 +244,7 @@ function buyBar() {
   if (!hero || !order) return;
   const bar = document.createElement('div');
   bar.className = 'm-buy'; bar.setAttribute('aria-hidden', 'true');
-  bar.innerHTML = `<div><b>7 днів безкоштовно</b><small>далі від $4.99/міс</small></div><a class="btn" href="https://app.kuhnyavcifrah.shop/login" tabindex="-1">Спробувати</a>`;
+  bar.innerHTML = `<div><b>7 днів безкоштовно</b><small>далі ≈ 210 грн/міс</small></div><a class="btn" href="https://app.kuhnyavcifrah.shop/login" tabindex="-1">Спробувати</a>`;
   document.body.append(bar);
   let heroGone = false, orderSeen = false;
   const update = () => bar.classList.toggle('show', heroGone && !orderSeen);
