@@ -22,7 +22,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261206">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,7 +56,7 @@
     <div class="cap">
       <h1>Знайте собівартість кожної страви <em>до копійки</em></h1>
       <p>Для кафе, кав'ярень, бургерних і піцерій. Вносите ціни закупівлі, а собівартість, фуд-кост і ціна в меню рахуються самі. Плюс облік списань і продажів.</p>
-      <div class="cta-row"><a class="btn" href="https://app.kuhnyavcifrah.shop/login" data-mag>Спробувати 7 днів безкоштовно</a><a class="more" href="#for">Як це виглядає</a></div>
+      <div class="cta-row"><a class="btn" href="https://app.kuhnyavcifrah.shop/login" data-mag>Спробувати 7 днів безкоштовно</a><a class="more" href="#loss">Скільки втрачає мій заклад?</a></div>
       <ul class="facts"><li>Працює з телефона на кухні</li><li>7 днів безкоштовно, без картки</li><li>Далі ≈ 210 грн на місяць</li></ul>
     </div>
     <div class="hero-media">
@@ -77,43 +77,33 @@
     </div>
   </section>
 
-  <script>
-  // Перший екран під рекламу: заголовок збігається з тим, що людина бачила в оголошенні (utm_content). Без мітки — звичайний екран.
-  (function(){
-    var V={
-      w:{h:'Скільки грошей ваша кухня <em>викидає</em> щомісяця?',
-         p:'Записуйте списання за 10 секунд: що, скільки і чому. Застосунок порахує суму в гривнях і покаже, на чому заклад втрачає найбільше.',
-         m:['#oblik','Як працює облік'],
-         head:'<span>Списання · цей тиждень</span><span>грн</span>',
-         rows:[['Моцарела','2 кг','680,00'],['Молоко','3 л','126,00'],['Булочки','12 шт','96,00'],['Салат','1,5 кг','135,00'],['Обід персоналу','4 пор.','220,00']],
-         total:'Списано за тиждень', fc:'<span>За місяць ≈ 5 400 грн</span><span class="pill">Видно, де втрати</span>'},
-      s:{h:'Постачальник підняв ціни. <em>А меню?</em>',
-         p:'Вносите нову ціну з накладної, і одразу видно, які страви тепер продаються майже в нуль і яку ціну поставити. Щотижня: що подорожчало і що це зачепило.',
-         m:['#products','Як це виглядає'],
-         head:'<span>Моцарела: 300 → 360 грн/кг</span><span>+грн</span>',
-         rows:[['Маргарита','130 г','7,80'],['Пепероні','130 г','7,80'],['Чотири сири','210 г','12,60'],['Кальцоне','160 г','9,60'],['Карбонара','70 г','4,20']],
-         total:'Собівартість зросла', fc:'<span>5 страв зачепило</span><span class="pill">Перерахувати ціни</span>'}
-    };
-    try{
-      var c=(new URLSearchParams(location.search).get('utm_content')||'').toLowerCase();
-      var v=/spysann/.test(c)?V.w:/postachal/.test(c)?V.s:null;
-      if(!v)return;
-      var hero=document.getElementById('hero');
-      var h=hero.querySelector('h1');h.innerHTML=v.h;h.classList.add('long');
-      hero.querySelector('.cap>p').textContent=v.p;
-      var m=hero.querySelector('.cta-row .more');m.href=v.m[0];m.textContent=v.m[1];
-      var lg=hero.querySelector('.ledger');lg.setAttribute('aria-label',v.total);
-      lg.querySelector('.ledger-head').innerHTML=v.head;
-      lg.querySelector('ol').innerHTML=v.rows.map(function(r){return '<li class="on"><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span></li>';}).join('');
-      var sum=v.rows.reduce(function(a,r){return a+parseFloat(r[2].replace(/\s/g,'').replace(',','.'));},0);
-      lg.querySelector('.ledger-total span').textContent=v.total;
-      document.getElementById('ledgerTotal').textContent=sum.toFixed(2).replace('.',',');
-      document.getElementById('ledgerFc').innerHTML=v.fc;
-    }catch(e){}
-  })();
-  </script>
+  <script src="assets/js/variant.js?v=20261207"></script>
 
-  <div class="strip" aria-hidden="true"><p><span>Лате 18,40 &nbsp;·&nbsp; Бургер 62,10 &nbsp;·&nbsp; Пепероні 95,35 &nbsp;·&nbsp; Борщ 31,80 &nbsp;·&nbsp; Списано за тиждень 1 257 &nbsp;·&nbsp; Фуд-кост 30% &nbsp;·&nbsp; </span><span>Лате 18,40 &nbsp;·&nbsp; Бургер 62,10 &nbsp;·&nbsp; Пепероні 95,35 &nbsp;·&nbsp; Борщ 31,80 &nbsp;·&nbsp; Списано за тиждень 1 257 &nbsp;·&nbsp; Фуд-кост 30% &nbsp;·&nbsp; </span></p></div>
+
+  <section class="loss" id="loss">
+    <div class="wrap">
+      <h2 class="title">Скільки грошей ваш заклад втрачає щомісяця?</h2>
+      <p class="lead">Три питання, 15 секунд. Порахуємо орієнтовно, скільки йде повз касу.</p>
+      <form class="loss-grid" id="lossForm" novalidate>
+        <div class="loss-qs">
+          <fieldset class="q"><legend><b>1.</b> Виручка за день</legend><div class="chips"><label class="chip"><input type="radio" name="rev" value="4000"><span>до 5 тис.</span></label><label class="chip"><input type="radio" name="rev" value="7500"><span>5–10 тис.</span></label><label class="chip"><input type="radio" name="rev" value="15000"><span>10–20 тис.</span></label><label class="chip"><input type="radio" name="rev" value="25000"><span>понад 20 тис.</span></label></div></fieldset>
+          <fieldset class="q"><legend><b>2.</b> Як ставили ціни в меню?</legend><div class="chips"><label class="chip"><input type="radio" name="price" value="0.04"><span>На око, по відчуттях</span></label><label class="chip"><input type="radio" name="price" value="0.02"><span>Колись рахували</span></label><label class="chip"><input type="radio" name="price" value="0.005"><span>Перераховуємо щомісяця</span></label></div></fieldset>
+          <fieldset class="q"><legend><b>3.</b> Списання рахуєте?</legend><div class="chips"><label class="chip"><input type="radio" name="waste" value="0.02"><span>Ні</span></label><label class="chip"><input type="radio" name="waste" value="0.01"><span>Приблизно</span></label><label class="chip"><input type="radio" name="waste" value="0.003"><span>Так, кожне</span></label></div></fieldset>
+        </div>
+        <div class="loss-out" aria-live="polite">
+          <p class="loss-label">Ваш заклад, ймовірно, недоотримує</p>
+          <p class="loss-num"><span data-loss>?</span> <small>грн/міс</small></p>
+          <p class="loss-split" data-split>Оберіть відповіді — і тут з'явиться сума.</p>
+          <div class="loss-act" hidden>
+            <p class="loss-vs" data-vs></p>
+            <a class="btn" href="https://app.kuhnyavcifrah.shop/login" data-mag>Знайти ці гроші — 7 днів безкоштовно</a>
+            <a class="loss-help" href="#help">Немає часу вносити? Зробимо за вас</a>
+          </div>
+          <details class="loss-how"><summary>Як ми рахуємо</summary><p>Виручка за день × 30. Ціни «на око» зазвичай дають фуд-кост на 2–4 пункти вищий за норму, перераховані колись — на 1–2. Неврахована частина списань — 1–2% виручки. Це орієнтир, а точну суму покаже застосунок на ваших техкартах.</p></details>
+        </div>
+      </form>
+    </div>
+  </section>
 
   <section class="for on-paper" id="for">
     <div class="wrap">
@@ -129,6 +119,8 @@
     </div>
   </section>
 
+  <div class="strip" aria-hidden="true"><p><span>Лате 18,40 &nbsp;·&nbsp; Бургер 62,10 &nbsp;·&nbsp; Пепероні 95,35 &nbsp;·&nbsp; Борщ 31,80 &nbsp;·&nbsp; Списано за тиждень 1 257 &nbsp;·&nbsp; Фуд-кост 30% &nbsp;·&nbsp; </span><span>Лате 18,40 &nbsp;·&nbsp; Бургер 62,10 &nbsp;·&nbsp; Пепероні 95,35 &nbsp;·&nbsp; Борщ 31,80 &nbsp;·&nbsp; Списано за тиждень 1 257 &nbsp;·&nbsp; Фуд-кост 30% &nbsp;·&nbsp; </span></p></div>
+
   <section class="leaks">
     <div class="wrap">
       <h2 class="title">Три місця, де заклад втрачає гроші щомісяця</h2>
@@ -143,7 +135,7 @@
 
   <section class="sheets on-paper" id="products">
     <div class="wrap">
-      <h2 class="title">Що вміє застосунок</h2>
+      <h2 class="title">Відкрили зранку — і видно, де гроші</h2>
       <p class="lead">Три екрани, з якими працюєте щодня: огляд меню, ціни закупівлі й техкарти.</p>
       <p class="swipe-hint">Гортайте вбік →</p>
       <div class="sheet-stack">
@@ -192,8 +184,8 @@
 
   <section class="calc on-paper" id="calc">
     <div class="wrap">
-      <h2 class="title">Потягніть повзунок</h2>
-      <p class="lead">Так працює техкарта, на прикладі піци. Змінюєте одне число, а решта перераховується сама.</p>
+      <h2 class="title">Скільки ви насправді заробляєте на піці?</h2>
+      <p class="lead">Потягніть повзунок. Так працює техкарта: змінюєте одне число, а решта перераховується сама.</p>
       <div class="calc-grid">
         <div class="calc-in">
           <div class="slider">
@@ -223,13 +215,28 @@
     </div>
   </section>
 
-  <section class="value">
-    <div class="wrap">
-      <p class="v-num"><span data-count="18000">18 000</span></p>
+  <section class="help" id="help">
+    <div class="wrap help-grid">
       <div>
-        <h2>гривень на місяць — стільки коштує <span class="nb">фуд-кост</span> 38% замість 30%</h2>
-        <p>Страва за 249 грн недоотримує близько 20 грн. При 30 продажах на день це майже 18 000 грн на місяць. Застосунок коштує ≈ 210 грн на місяць.</p>
+        <p class="kicker">Безкоштовно</p>
+        <h2 class="title">Немає часу? Внесемо меню за вас</h2>
+        <p class="lead">Надішліть фото меню й кількох накладних — ми самі зробимо перші 10 техкарт у вашому кабінеті. Вам лишиться відкрити застосунок і подивитись, де втрачаєте.</p>
+        <ol class="help-steps">
+          <li><b>Залишаєте контакт</b><span>або пишете нам в Instagram</span></li>
+          <li><b>Надсилаєте фото меню й накладних</b><span>як є, з телефона</span></li>
+          <li><b>Отримуєте готові техкарти</b><span>з собівартістю, фуд-костом і ціною</span></li>
+        </ol>
       </div>
+      <form id="helpForm" class="help-form" novalidate>
+        <p class="form-title">Хочу, щоб внесли за мене</p>
+        <label for="hName">Як до вас звертатись<input id="hName" name="name" autocomplete="name" maxlength="80" required></label>
+        <label for="hPlace">Заклад і місто<input id="hPlace" name="place" maxlength="120" placeholder="Кав'ярня «Зерно», Львів" required></label>
+        <label for="hContact">Телефон або Telegram<input id="hContact" name="contact" maxlength="80" inputmode="text" placeholder="+380… або @нік" required></label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Надіслати заявку</button>
+        <div class="status" id="helpStatus" role="status" aria-live="polite"></div>
+        <p class="note">Напишемо протягом дня. Або одразу <a href="https://ig.me/m/kuhnya_v_cifrah" target="_blank" rel="noopener" data-ig>напишіть нам в Instagram</a> і надішліть фото меню.</p>
+      </form>
     </div>
   </section>
 
@@ -249,6 +256,7 @@
       <div id="recap">
         <h2 class="title">Спершу 7 днів безкоштовно</h2>
         <p class="price-now"><span class="approx">≈</span>210 <small>грн/міс</small></p>
+        <p class="price-day">Це ≈ 7 грн на день — дешевше за чашку кави.</p>
         <p class="price-sub">або ≈ 1 510 грн за рік, це ≈ 126 грн на місяць</p>
         <p class="price-fx">Ціна в доларах: $4.99 на місяць або $35.99 на рік. Банк сам переведе з гривні за своїм курсом.</p>
         <ul class="recap-list">
@@ -258,6 +266,8 @@
           <li><i aria-hidden="true"></i><div><b>Друк техкарт, експорт та імпорт</b><span>A4 для кухні, Excel і CSV</span></div></li>
           <li><i aria-hidden="true"></i><div><b>Готовий приклад закладу</b><span>заповнений, щоб одразу розібратися</span></div></li>
         </ul>
+        <div class="founder"><b>Ціна засновника для перших 50 закладів</b><span>Якщо згодом піднімемо ціну, для вас вона не зміниться, поки підписка активна.</span></div>
+        <div class="guarantee"><b>Без ризику</b><span>7 днів безкоштовно, картка не потрібна, нічого не списується саме. Не знайдете жодної страви, на якій недоотримуєте, — просто не платіть.</span></div>
         <p class="trial-cta"><a class="btn" href="https://app.kuhnyavcifrah.shop/login" data-mag>Спробувати безкоштовно</a></p>
       </div>
       <form id="orderForm" novalidate>
@@ -283,6 +293,7 @@
       <details><summary>Що буде після 7 днів?</summary><p>Якщо не оплатите, змінювати дані вже не вийде, але все збережене можна переглянути й експортувати. Нічого не зникає: оплатите пізніше — продовжите з того ж місця.</p></details>
       <details><summary>Як оплатити?</summary><p>Оберіть місяць або рік, вкажіть email, з яким входите в застосунок, і оплатіть карткою, Apple Pay чи Google Pay. Доступ відкривається одразу після оплати, а підписка продовжується сама. Скасувати можна будь-коли за посиланням у листі про оплату — доступ залишиться до кінця оплаченого періоду.</p></details>
       <details><summary>Підійде для кав'ярні чи бургерної?</summary><p>Так. Продукти і страви ви вносите свої: лате, бургер, борщ чи піца рахуються однаково. Готовий приклад допоможе розібратися за кілька хвилин.</p></details>
+      <details><summary>Не маю часу все вносити</summary><p>Надішліть фото меню й накладних — перші 10 техкарт зробимо за вас безкоштовно. <a href="#help">Залишити заявку</a>.</p></details>
       <details><summary>Скільки це в гривнях?</summary><p>Близько 210 грн на місяць або 1 510 грн на рік. Ціна в доларах ($4.99 або $35.99), тож точна сума залежить від курсу вашого банку. Перші 7 днів безкоштовно, картка не потрібна.</p></details>
       <details><summary>У мене вже є iiko чи Poster</summary><p>Якщо техкарти там уже ведете і вам цього вистачає, окремий застосунок, мабуть, не потрібен. Кухня в цифрах — для тих, кому потрібні собівартість, фуд-кост і списання без великої облікової системи з касою і складом.</p></details>
       <details><summary>Мої дані хтось бачить?</summary><p>Ні. Кожен заклад бачить лише свої продукти й страви, це забезпечує сама база даних. Ми не передаємо ваші дані третім особам.</p></details>
@@ -293,7 +304,7 @@
   <section class="final" id="final">
     <video class="final-bg" muted loop playsinline preload="none" poster="assets/media/toss.webp" data-src="assets/media/toss-360.mp4" data-src-lg="assets/media/toss-720.mp4" aria-hidden="true"></video>
     <div class="wrap">
-      <h2>Поки ціни в меню «на&nbsp;око», маржа тане щодня</h2>
+      <h2>Одна страва у вашому меню продається в&nbsp;мінус. Яка?</h2>
       <p>Застосунок покаже, які страви продаються в мінус, уже сьогодні ввечері.</p>
       <a class="btn" href="https://app.kuhnyavcifrah.shop/login" data-mag>Спробувати 7 днів безкоштовно</a>
     </div>
@@ -307,7 +318,8 @@
 
 <script type="module" src="assets/js/pixel.js?v=20261117b"></script>
 <script type="module" src="assets/js/main.js?v=20261117b"></script>
-<script type="module" src="assets/js/motion.js?v=20261206"></script>
+<script type="module" src="assets/js/motion.js?v=20261207"></script>
+<script type="module" src="assets/js/funnel.js?v=20261207"></script>
 <script type="module" src="assets/js/live.js?v=20261117b"></script>
 </body>
 </html>
