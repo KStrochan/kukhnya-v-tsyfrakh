@@ -1,4 +1,4 @@
-import { track } from './pixel.js?v=20261117b';
+import { track } from './pixel.js?v=20261207b';
 
 // Header turns solid as soon as the page moves, so it never sits on top of the content.
 const header = document.querySelector('.site-header');

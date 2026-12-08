@@ -24,7 +24,7 @@ try { if (CLARITY_ID) window.clarity('set', 'variant', variant); } catch {}
 
 // ---------- які кнопки натискають ----------
 document.addEventListener('click', (e) => {
-  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/login"]');
+  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/"]');
   if (a) {
     const sec = a.closest('section, header, .m-buy');
     const place = (sec && (sec.id || sec.className.split(' ')[0])) || 'other';
