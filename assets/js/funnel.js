@@ -1,7 +1,7 @@
 // Воронка: лічильник втрат, заявка «внесемо за вас» і події для аналітики (Meta Pixel + Microsoft Clarity).
 
 // Microsoft Clarity: записи сесій і карти кліків. Порожній id — нічого не вантажиться.
-const CLARITY_ID = '';
+const CLARITY_ID = 'zt1vu2266w';
 if (CLARITY_ID) {
   (function (c, l, a, r, i, t, y) {
     c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
