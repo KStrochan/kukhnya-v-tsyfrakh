@@ -1,4 +1,4 @@
-// Воронка: лічильник втрат, заявка «внесемо за вас» і події для аналітики (Meta Pixel + Microsoft Clarity).
+// Воронка: лічильник втрат і події для аналітики (Meta Pixel + Microsoft Clarity).
 
 // Microsoft Clarity: записи сесій і карти кліків. Порожній id — нічого не вантажиться.
 const CLARITY_ID = 'zt1vu2266w';
@@ -24,13 +24,12 @@ try { if (CLARITY_ID) window.clarity('set', 'variant', variant); } catch {}
 
 // ---------- які кнопки натискають ----------
 document.addEventListener('click', (e) => {
-  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/"]');
+  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/start"]');
   if (a) {
     const sec = a.closest('section, header, .m-buy');
     const place = (sec && (sec.id || sec.className.split(' ')[0])) || 'other';
     ev('CTAClick', { place, variant });
   }
-  if (e.target.closest && e.target.closest('[data-ig]')) { std('Contact', { method: 'instagram' }); ev('InstagramClick', { variant }); }
 }, { capture: true });
 
 // ---------- скільки сторінки догортали ----------
@@ -42,79 +41,46 @@ addEventListener('scroll', () => {
   for (const m of marks) if (pct >= m && !seen.has(m)) { seen.add(m); ev('Scroll' + m, { variant }); }
 }, { passive: true });
 
-// ---------- лічильник втрат ----------
+// ---------- лічильник втрат (лише за рекламою про списання) ----------
 const lossForm = document.getElementById('lossForm');
-if (lossForm) {
+if (lossForm && !lossForm.hidden) {
   const out = (s) => lossForm.querySelector(s);
-  const num = out('[data-loss]'), split = out('[data-split]'), vs = out('[data-vs]'), act = out('.loss-act');
+  const qs = [...lossForm.querySelectorAll('.q')], act = out('.loss-act');
   const fmt = (n) => Math.round(n).toLocaleString('uk-UA');
   const round = (n) => Math.round(n / 100) * 100;
-  let sent = false, shown = 0, raf = 0;
-
-  const animate = (to) => {
-    cancelAnimationFrame(raf);
-    const from = shown, t0 = performance.now();
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tick = (t) => {
-      const k = reduced ? 1 : Math.min(1, (t - t0) / 700);
-      shown = from + (to - from) * (1 - Math.pow(1 - k, 3));
-      num.textContent = fmt(shown);
-      if (k < 1) raf = requestAnimationFrame(tick);
+  let sent = false, last = 0, frame = 0;
+  // Сума набігає від попередньої, щоб було видно, як відповідь її змінює.
+  const grow = (to) => {
+    cancelAnimationFrame(frame);
+    const el = out('[data-loss]'), from = last, t0 = performance.now();
+    last = to;
+    if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = `≈ ${fmt(to)}`; return; }
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, now - t0) / 700);
+      el.textContent = `≈ ${fmt(t === 1 ? to : round(from + (to - from) * (1 - (1 - t) ** 3)))}`;
+      if (t < 1) frame = requestAnimationFrame(step);
     };
-    raf = requestAnimationFrame(tick);
+    frame = requestAnimationFrame(step);
   };
+  // Одне запитання за раз: наступне з'являється після відповіді.
+  const step = () => qs.forEach((q, i) => { q.hidden = i > 0 && !qs[i - 1].querySelector('input:checked'); });
+  step();
 
   lossForm.addEventListener('change', () => {
+    step();
     const d = Object.fromEntries(new FormData(lossForm));
-    lossForm.querySelectorAll('.q').forEach((q) => q.classList.toggle('done', !!q.querySelector('input:checked')));
     if (!d.rev || !d.price || !d.waste) return;
-    const month = +d.rev * 30;
-    const p = round(month * +d.price), w = round(month * +d.waste), total = p + w;
-    lossForm.classList.add('ready');
-    animate(total);
-    split.textContent = `Ціни в меню: ≈ ${fmt(p)} грн · Списання: ≈ ${fmt(w)} грн`;
-    const share = (210 / total) * 100;
-    vs.textContent = `Застосунок коштує ≈ 210 грн на місяць — це ${share < 1 ? 'менше 1%' : `≈ ${Math.round(share)}%`} від цієї суми.`;
+    const month = +d.rev * 30, p = round(month * +d.price), w = round(month * +d.waste);
+    grow(p + w);
+    out('[data-split]').textContent = `Ціни в меню: ${fmt(p)} грн, списання: ${fmt(w)} грн.`;
     act.hidden = false;
-    if (!sent) { sent = true; ev('LossCalc', { value: total, currency: 'UAH', variant }); }
+    if (!sent) { sent = true; ev('LossCalc', { value: p + w, currency: 'UAH', variant }); }
   });
   lossForm.addEventListener('submit', (e) => e.preventDefault());
-}
-
-// ---------- заявка «внесемо за вас» ----------
-const help = document.getElementById('helpForm');
-if (help) {
-  help.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const st = document.getElementById('helpStatus');
-    const btn = help.querySelector('button[type=submit]');
-    const d = Object.fromEntries(new FormData(help));
-    const name = String(d.name || '').trim(), place = String(d.place || '').trim(), contact = String(d.contact || '').trim();
-    const bad = !name ? 'hName' : !place ? 'hPlace' : contact.replace(/[^\d@a-zA-Z_]/g, '').length < 5 ? 'hContact' : '';
-    if (bad) {
-      st.className = 'status err';
-      st.textContent = bad === 'hContact' ? 'Вкажіть телефон або нік у Telegram, щоб ми могли написати.' : 'Заповніть, будь ласка, усі три поля.';
-      document.getElementById(bad).focus();
-      return;
-    }
-    st.className = 'status'; st.textContent = 'Надсилаємо…'; btn.disabled = true;
-    try {
-      const r = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, place, contact, company: d.company || '', variant, page: location.search.slice(0, 200) }),
-      });
-      if (!r.ok) throw new Error('lead');
-      std('Contact', { method: 'form' });
-      ev('HelpRequest', { variant });
-      help.reset();
-      st.className = 'status ok';
-      st.textContent = 'Дякуємо! Напишемо протягом дня. Щоб було швидше, надішліть фото меню нам в Instagram.';
-    } catch {
-      st.className = 'status err';
-      st.textContent = 'Не вдалося надіслати. Напишіть нам в Instagram — посилання нижче.';
-    } finally {
-      btn.disabled = false;
-    }
+  out('[data-to-dish]').addEventListener('click', () => {
+    lossForm.hidden = true;
+    document.getElementById('dishForm').hidden = false;
+    document.getElementById('tool').focus();
+    document.getElementById('try').scrollIntoView();
   });
 }

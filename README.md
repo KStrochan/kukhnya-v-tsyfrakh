@@ -1,10 +1,14 @@
 # Кухня в цифрах
 
-Лендинг застосунку «Кухня в цифрах» (kuhnyavcifrah.shop): калькулятор собівартості й фуд-косту для кафе і піцерій. Сам застосунок — окремий приватний репозиторій `kukhnya-v-tsyfrakh-app` (app.kuhnyavcifrah.shop).
+Лендинг застосунку «Кухня в цифрах» (kuhnyavcifrah.shop): калькулятор собівартості й фуд-косту для ресторанів, кафе і піцерій. Сам застосунок — окремий приватний репозиторій `kukhnya-v-tsyfrakh-app` (app.kuhnyavcifrah.shop).
 
 Статичний сайт без збірки: HTML + CSS + JS-модулі, шрифти — у `fonts/`. Оплату доступу обробляють серверні функції Vercel `api/checkout.js` і `api/creem-webhook.js`, листи йдуть через Resend.
 
-**Дизайн.** Таблиця як матеріал: жовта клітинка — це акцент, кнопка і живий елемент. Перший екран — відео піци й техкарта, що заповнюється. Далі піца збирається під час скролу (5 шарів, собівартість рахується разом із нею, фінал — 38,3% фуд-кост) і калькулятор: дві жовті клітинки перераховують фуд-кост, рекомендовану ціну і гроші за місяць. У блоці «Що вміє застосунок» — справжні скріни застосунку з прикладом піцерії (`img/app-*.webp`). Анімації — `assets/js/motion.js`; без JS і з «зменшити рух» сторінка показує все статично.
+**Дизайн.** Спершу телефон, одна дія на екрані. Порядок сторінки: що це за продукт і для кого, як працює, кому підійде, що робить, приклад на піці, своя страва (`#try`), ціна. Реклама з міткою `utm_content` міняє лише заголовок першого екрана (`variant.js`), пояснення про продукт лишається завжди. Кольори мають постійні ролі: жовтий — гроші закладу, темний — продукти й тло першого екрана, червоний — лише дія. Заголовки — Sofia Sans Extra Condensed, як в Instagram, текст — Onest, як у застосунку. Смужка «продукти / ваші» однакова на лендингу, на сторінці входу і в застосунку (`src/components/MoneySplit.tsx`). Іконки страв — Phosphor (MIT). Скріни `img/shot-*.webp` зняті з прикладу піцерії.
+
+**Рух.** Одна історія: після дотику смужка вся жовта, далі продукти забирають свою частину, і сума в заголовку тане (`count()` у `assets/js/dish.js`). Решта — відгук на дотик, поява скрінів і графіка «7 днів» під час прокрутки. Лише `transform` і `opacity`, без бібліотек. З «зменшити рух» усе статично, без JS усе видимо.
+
+**Своя страва → застосунок.** `assets/js/dish.js` додає страву до кнопок: `/start?d=burger&p=169&c=12_290_320_140_100` (страва, ціна в меню, ціни продуктів по порядку). Застосунок показує її на сторінці входу і зберігає після введення email. Адреса пам'ятає страву й ціну (`/#burger-169`), тому реклама може вести одразу на потрібну: `/#pizza`. Перелік страв є у двох місцях: тут і в застосунку (`src/lib/starter/index.ts`), порядок продуктів має збігатися. Події: `DishCalc` (обрали страву), `DishPrice` (поставили свою ціну).
 
 ## Оплата
 
@@ -50,16 +54,8 @@ Id — у `assets/js/pixel.js` (і в застосунку — `src/lib/analytic
 
 **Домен** — kuhnyavcifrah.shop (DNS у GoDaddy: A `@` → Vercel, CNAME `www` і `app` → Vercel). Адреса прописана в `index.html`, `privacy.html`, `oferta.html`, `robots.txt` і `sitemap.xml`.
 
-## Що доробити перед запуском реклами
-
-- Вставити код Meta Pixel у `<head>` (місце позначене коментарем).
-
-## Відео на першому екрані
-
-Праворуч на першому екрані грає коротке відео по колу без звуку.
-
-Файли — `assets/hero/`: `hero.mp4` (комп'ютер, 1280 px), `hero-m.mp4` (телефон, 720×1280), `poster.webp` і `poster-m.webp` (перший кадр; його видно до завантаження відео і тим, у кого ввімкнено «зменшити рух»). Відео — стоковий кліп Mixkit «Готова піца пепероні в коробці» (Mixkit Free License, комерційне використання дозволено), склеєний «вперед-назад», щоб коло йшло без ривка.
-
 ## Фото і відео
 
-`assets/media/`: кліпи і кадри Mixkit під ліцензією Stock Video Free License (комерційне використання дозволено, авторство не обов'язкове): [тісто](https://mixkit.co/free-stock-video/chef-shaping-a-pizza-42469/), [соус](https://mixkit.co/free-stock-video/putting-sauce-on-pizza-dough-42473/), [сир](https://mixkit.co/free-stock-video/spreading-cheese-on-a-pizza-42475/), [піч](https://mixkit.co/free-stock-video/hot-oven-baking-pizzas-42481/), [кухар із тістом](https://mixkit.co/free-stock-video/chef-doing-acrobatics-with-the-dough-of-a-pizza-42472/), [нарізана піца](https://mixkit.co/free-stock-video/pizza-while-someone-takes-a-slice-42487/), [кухня](https://mixkit.co/free-stock-video/chef-working-in-a-large-kitchen-43048/), [калькулятор](https://mixkit.co/free-stock-video/woman-doing-accounts-on-a-calculator-4533/). У Mixkit є і кліпи «лише для особистого використання», тож перед заміною перевіряйте ліцензію на сторінці кліпу. Відео завантажуються тільки коли з'являються на екрані (`assets/js/live.js`).
+`assets/media/`: кліпи і кадри Mixkit під ліцензією Stock Video Free License (комерційне використання дозволено, авторство не обов'язкове): [тісто](https://mixkit.co/free-stock-video/chef-shaping-a-pizza-42469/), [соус](https://mixkit.co/free-stock-video/putting-sauce-on-pizza-dough-42473/), [сир](https://mixkit.co/free-stock-video/spreading-cheese-on-a-pizza-42475/), [піч](https://mixkit.co/free-stock-video/hot-oven-baking-pizzas-42481/), [кухар із тістом](https://mixkit.co/free-stock-video/chef-doing-acrobatics-with-the-dough-of-a-pizza-42472/), [нарізана піца](https://mixkit.co/free-stock-video/pizza-while-someone-takes-a-slice-42487/), [кухня](https://mixkit.co/free-stock-video/chef-working-in-a-large-kitchen-43048/), [калькулятор](https://mixkit.co/free-stock-video/woman-doing-accounts-on-a-calculator-4533/). У Mixkit є і кліпи «лише для особистого використання», тож перед заміною перевіряйте ліцензію на сторінці кліпу.
+
+`pie-720/1080/1600.webp` — це кадр «нарізана піца», збільшений і відкорегований за кольором. Суми під ним пораховані з тих самих цін, що й піца в `dish.js` (95,35 із 249 грн = 38%, тобто 3 шматки з 8). Міняєте ціни піци там — перерахуйте і тут, у секції `#slices`. Відео сторінка не використовує: так вона швидше відкривається на мобільному інтернеті.

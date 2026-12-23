@@ -17,6 +17,6 @@ export function track(event, params) {
 // A click on "try it" is not a lead yet: the app sends Lead/StartTrial when the person actually opens it,
 // and CompleteRegistration when the account gets an email. Here it is only a custom event.
 document.addEventListener('click', (e) => {
-  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/"]');
+  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/start"]');
   if (a) { try { if (PIXEL_ID && window.fbq) window.fbq('trackCustom', 'ClickTry'); } catch {} }
 }, { capture: true });

@@ -1,10 +1,11 @@
-import { track } from './pixel.js?v=20261207b';
+import { track } from './pixel.js?v=20261223c';
 
-// Header turns solid as soon as the page moves, so it never sits on top of the content.
-const header = document.querySelector('.site-header');
-const onScroll = () => header.classList.toggle('solid', scrollY > 24);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+// The payment form is folded away from newcomers. Letters and the app link to #price, so open it for them.
+const pay = document.getElementById('pay');
+const openPay = () => { if (/^#(price|pay|orderForm)$/.test(location.hash)) { pay.open = true; pay.scrollIntoView(); } };
+addEventListener('hashchange', openPay);
+// The browser jumps to the anchor on its own after load, so scroll to the form right after that.
+if (document.readyState === 'complete') openPay(); else addEventListener('load', () => setTimeout(openPay, 60));
 
 // Paying for access: email + plan → /api/checkout (Vercel function) → Creem checkout (card, Apple Pay, Google Pay).
 // After payment Creem calls /api/creem-webhook, which extends access for this email.

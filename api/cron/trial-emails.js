@@ -25,6 +25,22 @@ function plural(n, one, few, many) {
 /** Text and HTML of one letter. Exported for tests. */
 export function compose(row) {
   const app = PRODUCT.app;
+  // Людина вже порахувала страву на сайті: не пропонуємо починати з нуля.
+  if (row.kind === 'welcome' && row.dishes > 0) {
+    const subject = 'Ваша перша страва вже в застосунку';
+    const steps = [
+      ['Звірте ціни', 'у заготовці вони орієнтовні, поставте свої з останньої накладної.'],
+      ['Додайте ще дві страви', 'найпопулярніші, склад уже заповнено.'],
+      ['Порівняйте', 'одразу видно, на чому ви заробляєте більше.'],
+    ];
+    const html = letter(subject,
+      p('Дякуємо, що спробували! Далі три короткі кроки:') +
+      `<ol style="margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.55">${steps.map(([b, t]) => `<li style="margin-bottom:6px"><b>${b}</b>: ${esc(t)}</li>`).join('')}</ol>` +
+      button(app, 'Відкрити застосунок') + footer);
+    const text = `Дякуємо, що спробували! Далі три короткі кроки:\n\n${steps.map(([b, t], i) => `${i + 1}. ${b}: ${t}`).join('\n')}\n\n${app}\n\nЄ питання — просто відповідайте на цей лист.`;
+    return { subject, text, html };
+  }
+
   if (row.kind === 'welcome') {
     const subject = 'З чого почати в «Кухні в цифрах»';
     const steps = [
