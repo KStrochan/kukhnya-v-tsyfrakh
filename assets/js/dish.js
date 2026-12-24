@@ -2,6 +2,8 @@
 // Далі всі кнопки сторінки несуть цю страву в застосунок, і там вона вже збережена.
 // Той самий перелік у тому самому порядку — у застосунку: src/lib/starter/index.ts. Міняєте тут — міняйте й там.
 // Рядок: назва, кількість для показу, частка від одиниці ціни, одиниця, ціна.
+import { funnel } from './pixel.js?v=20261224a';
+
 const DISHES = {
   pizza: { label: 'Піца', name: 'Пепероні 30 см', price: 249, lines: [['Тісто для піци', '315 г', .315, 'кг', 30], ['Соус томатний', '80 г', .08, 'кг', 110], ['Моцарела', '130 г', .13, 'кг', 330], ['Пепероні', '60 г', .06, 'кг', 520], ['Базилік', '4 г', .004, 'кг', 750]] },
   burger: { label: 'Бургер', name: 'Бургер класичний', price: 189, lines: [['Булочка для бургера', '1 шт', 1, 'шт', 12], ['Котлета яловича', '130 г', .13, 'кг', 290], ['Сир чедер', '20 г', .02, 'кг', 320], ['Соус для бургера', '25 г', .025, 'кг', 140], ['Салат і помідор', '25 г', .025, 'кг', 100]] },
@@ -30,8 +32,8 @@ const priceIn = $('#dishPrice'), list = $('[data-lines]'), partEl = $('.split i'
 let key = '', costs = [], priced = false, saving = 0;
 
 // ---------- рух ----------
-// Анімація пояснює цифру: ціна спершу вся жовта, потім продукти забирають свою частину, і «ваші» тануть на очах.
-// Кнопки працюють одразу, чекати кінця не треба. З «зменшити рух» усе стає на місце миттєво.
+// Рухаються лише смужка, цифри й іконка, не довше 300 мс і без пауз. Текст і кнопки видно одразу.
+// Ціна спершу вся жовта, потім продукти забирають свою частину. З «зменшити рух» усе стає на місце миттєво.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const still = () => calm.matches || document.hidden;
 const EASE = 'cubic-bezier(.23,1,.32,1)';
@@ -89,9 +91,7 @@ function open(next, price, story = false) {
   if (story) {
     const menu = num(priceIn.value);
     Object.assign(shown, { cost: 0, mine: menu, part: 0 });
-    render(1200);
-    move($('.say', priceView), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 0, transform: 'translateY(8px)', offset: .6 }, { opacity: 1, transform: 'none' }], { duration: 1250 });
-    move($('[data-save]', priceView), [{ transform: 'none' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 500, delay: 1500, easing: 'ease-in-out' });
+    render(300);
   } else render(0);
 }
 
@@ -108,7 +108,7 @@ function links(url, bar, sub, ready) {
   document.querySelectorAll('[data-cta]').forEach((a) => {
     a.href = url;
     if (a.closest('.m-buy')) a.textContent = ready ? 'Зберегти' : 'Спробувати';
-    else if (!a.closest('.hero')) a.textContent = ready ? 'Зберегти розрахунок' : 'Спробувати безкоштовно';
+    else a.textContent = ready ? 'Зберегти розрахунок' : 'Спробувати безкоштовно';
   });
   $('[data-bar]').textContent = bar;
   $('[data-bar-sub]').textContent = sub;
@@ -120,6 +120,8 @@ function render(ms = 260) {
   form.classList.toggle('empty', !ok);
   if (!ok) { cancelAnimationFrame(frame); form.classList.remove('good'); }
   h1.textContent = menu ? `${d.label} за ${uah(menu)} грн.` : `${d.label}.`;
+  // Щойно людина вписала хоч одну свою ціну, казати «за середніми» вже неправда.
+  $('[data-basis]').hidden = !ok || costs.some((c, i) => c !== d.lines[i][4]);
   if (!ok) {
     mineEl.textContent = 'Скільки з них ваші?';
     say.textContent = menu ? 'Впишіть ціну кожного продукту' : 'Впишіть свою ціну в меню';
@@ -149,6 +151,9 @@ function touch() {
   render();
 }
 
+// Кнопка першого екрана веде до калькулятора, не міняючи адреси: інакше обрана страва скинулась би.
+$('[data-to-try]').addEventListener('click', (e) => { e.preventDefault(); place.scrollIntoView(); });
+
 const toTop = () => { if (tool.getBoundingClientRect().top < 0) place.scrollIntoView(); };
 
 pickView.addEventListener('click', (e) => {
@@ -158,11 +163,11 @@ pickView.addEventListener('click', (e) => {
   const from = $('svg', b).getBoundingClientRect();
   history.pushState({ dish: b.value }, '', `#${b.value}`);
   send('DishCalc', { dish: b.value });
+  funnel('calculator_dish_selected', { dish: b.value });
   open(b.value, 0, true);
   // Іконка перелітає з плитки на своє місце: видно, що саме обрано.
   const icon = $('.picked svg'), to = icon.getBoundingClientRect();
-  move(icon, [{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width})` }, { transform: 'none' }], { duration: 420 });
-  [...priceView.children].slice(1).forEach((el) => { if (!el.matches('.say,.btn')) move(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 220 }); });
+  move(icon, [{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width})` }, { transform: 'none' }], { duration: 300 });
   toTop();
   tool.focus({ preventScroll: true });
 });
@@ -190,7 +195,7 @@ const near = new IntersectionObserver(([e]) => {
   near.disconnect();
   hint = setTimeout(() => {
     if (key || form.hidden) return;
-    pickView.querySelectorAll('svg').forEach((el, i) => move(el, [{ transform: 'none' }, { transform: 'translateY(-7px)' }, { transform: 'none' }], { duration: 420, delay: i * 80, easing: 'ease-in-out' }));
+    pickView.querySelectorAll('svg').forEach((el, i) => move(el, [{ transform: 'none' }, { transform: 'translateY(-7px)' }, { transform: 'none' }], { duration: 300, delay: i * 25, easing: 'ease-in-out' }));
   }, 2500);
 }, { threshold: .6 });
 near.observe(tool);
@@ -209,25 +214,21 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) blockers.add(e.target); else blockers.delete(e.target); });
   bar.classList.toggle('show', blockers.size === 0);
 }, { threshold: .02 });
-// На екрані завжди одна червона кнопка: де є своя, плашка ховається.
-[tool, $('#orderForm'), ...document.querySelectorAll('.hero .btn, .sec [data-cta], .end')].forEach((el) => io.observe(el));
+// На екрані завжди одна червона кнопка: на першому екрані й там, де є своя, плашка ховається.
+[$('.hero'), tool, $('#orderForm'), ...document.querySelectorAll('.sec [data-cta], .end')].forEach((el) => io.observe(el));
 
-// ---------- поява під час прокрутки ----------
-// Ховаємо лише те, що ще нижче екрана, і лише коли скрипт працює: без нього сторінка видима повністю.
+// ---------- рух під час прокрутки ----------
+// Лише декор: темні шматки піци і лінія тижня. Текст і скріни не ховаємо ніколи, тож порожнього екрана не буває.
+// Починаємо ще до появи (20% екрана наперед), щоб швидке гортання застало вже готову картинку.
 if (!still() && 'IntersectionObserver' in window) {
-  const watch = (sel, before, after, margin) => {
-    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
-      if (after) e.target.classList.add(after); else e.target.classList.remove(before);
-      seen.unobserve(e.target);
-    }), { rootMargin: `0px 0px -${margin}% 0px` });
-    document.querySelectorAll(sel).forEach((el) => {
-      if (el.getBoundingClientRect().top < innerHeight * (1 - margin / 100)) return;
-      el.classList.add(before);
-      seen.observe(el);
-    });
-  };
-  watch('.shots li', 'wait', 'in', 12);
-  watch('.days', 'hold', '', 25);
-  watch('.pie', 'hold', '', 45); // піца показується цілою і втрачає шматки, коли доходить до середини екрана
+  const soon = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+    e.target.classList.remove('hold');
+    soon.unobserve(e.target);
+  }), { rootMargin: '0px 0px 20% 0px' });
+  document.querySelectorAll('.pie, .days').forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 1.2) return;
+    el.classList.add('hold');
+    soon.observe(el);
+  });
 }

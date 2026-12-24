@@ -18,5 +18,6 @@
     h.querySelector('[data-hook-2]').textContent = v[1];
     h.className = 'big long';
     document.querySelector('[data-sub]').textContent = v[2];
+    if (key === 'w') document.querySelector('[data-go-note]').textContent = 'Порахуйте свої втрати за 10 секунд';
   } catch (e) {}
 })();

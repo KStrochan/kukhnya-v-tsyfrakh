@@ -1,5 +1,7 @@
 // Воронка: лічильник втрат і події для аналітики (Meta Pixel + Microsoft Clarity).
 
+import { funnel } from './pixel.js?v=20261224a';
+
 // Microsoft Clarity: записи сесій і карти кліків. Порожній id — нічого не вантажиться.
 const CLARITY_ID = 'zt1vu2266w';
 if (CLARITY_ID) {
@@ -24,11 +26,14 @@ try { if (CLARITY_ID) window.clarity('set', 'variant', variant); } catch {}
 
 // ---------- які кнопки натискають ----------
 document.addEventListener('click', (e) => {
-  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/start"]');
+  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/start"], [data-to-try]');
   if (a) {
     const sec = a.closest('section, header, .m-buy');
     const place = (sec && (sec.id || sec.className.split(' ')[0])) || 'other';
     ev('CTAClick', { place, variant });
+    const location = [['.m-buy', 'sticky'], ['.hero', 'hero'], ['#try', 'calculator'], ['#price', 'pricing'], ['footer', 'footer']]
+      .find(([where]) => a.closest(where));
+    if (location) funnel('landing_cta_click', { location: location[1] });
   }
 }, { capture: true });
 
@@ -56,7 +61,7 @@ if (lossForm && !lossForm.hidden) {
     last = to;
     if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = `≈ ${fmt(to)}`; return; }
     const step = (now) => {
-      const t = Math.min(1, Math.max(0, now - t0) / 700);
+      const t = Math.min(1, Math.max(0, now - t0) / 300);
       el.textContent = `≈ ${fmt(t === 1 ? to : round(from + (to - from) * (1 - (1 - t) ** 3)))}`;
       if (t < 1) frame = requestAnimationFrame(step);
     };

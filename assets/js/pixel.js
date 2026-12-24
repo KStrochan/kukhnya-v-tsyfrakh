@@ -1,3 +1,19 @@
+// Vercel Web Analytics: page views and our own events. Served from this domain, no cookies.
+// Import this file with the same ?v= everywhere, or the browser runs it twice and counts clicks twice.
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+if (!/^(localhost|127\.|\[)/.test(location.hostname)) {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.append(s);
+}
+
+/** Funnel event for Vercel; the same name marks the session in Clarity, where it is free on any plan. */
+export function funnel(name, data) {
+  try { window.va('event', data ? { name, data } : { name }); } catch {}
+  try { if (window.clarity) window.clarity('event', name); } catch {}
+}
+
 // Meta Pixel: shows which ads bring people who try and buy the app.
 // The id is public; with an empty id nothing is loaded and track() does nothing.
 export const PIXEL_ID = '4128624057443276';

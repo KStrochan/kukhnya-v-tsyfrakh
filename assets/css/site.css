@@ -102,6 +102,7 @@ input{caret-color:var(--act);accent-color:var(--act)}
 .good .say{background:#e3f6e8}
 .say b{display:block;font-weight:600;font-size:18px}
 .say span{font-size:16px}
+.basis{margin-top:8px;font-size:14px;line-height:1.4;color:var(--ink-soft)}
 .card .btn{margin-top:12px}
 .empty .result,.empty [data-save],.empty [data-save]+.micro{opacity:.35;pointer-events:none}
 
@@ -147,7 +148,7 @@ input{caret-color:var(--act);accent-color:var(--act)}
 .title{font:800 clamp(32px,10.2vw,44px)/1 var(--display);letter-spacing:-.005em;text-wrap:balance;max-width:16em}
 .lead{margin-top:12px;font-size:18px}
 .shots{display:grid;gap:44px;margin-top:28px}
-.shots figure{overflow:hidden;border-radius:14px;margin-top:14px}
+.shots figure{overflow:hidden;border-radius:14px;margin-top:14px;background:var(--line)}
 .shots h3{font-weight:600;font-size:21px;line-height:1.25}
 .shots p{margin-top:4px}
 .also{margin-top:36px}
@@ -205,6 +206,8 @@ footer .title em{display:block;font-style:normal;color:var(--mine)}
 footer .btn{margin-top:24px;max-width:420px}
 footer .micro{max-width:420px;color:var(--on-night)}
 .end{padding-block:28px 48px}
+/* Місце під плашку: інакше вона закрила б останні посилання. */
+.has-bar{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .legal{color:var(--on-night)}
 .legal{display:flex;flex-direction:column;gap:4px}
 .legal a{display:inline-flex;align-items:center;min-height:44px;margin-right:20px}
@@ -226,30 +229,25 @@ footer .micro{max-width:420px;color:var(--on-night)}
 .block .btn{display:inline-flex;width:auto}
 
 /* ---------- рух ----------
-   Лише transform і opacity. Головна історія (ціна тане, бо її їдять продукти) — в assets/js/dish.js. */
-@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+   Лише декор і відповідь на дотик: до 300 мс, затримка до 150 мс, тільки transform і opacity.
+   Текст, заголовки й скріни видно одразу, без появи під час прокрутки. */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @keyframes draw{from{stroke-dashoffset:22}}
-.tiles button{animation:rise .4s var(--out) backwards}
-.tiles button:nth-child(2){animation-delay:40ms}.tiles button:nth-child(3){animation-delay:80ms}.tiles button:nth-child(4){animation-delay:120ms}.tiles button:nth-child(5){animation-delay:160ms}.tiles button:nth-child(6){animation-delay:200ms}
 .tick{display:none;float:left;width:24px;height:24px;margin-right:8px;fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22}
-.good .tick{display:block;animation:draw .35s ease-out backwards}
+.good .tick{display:block;animation:draw .3s ease-out backwards}
 .split-norm{transition:color .2s}
 .good .split-norm{color:var(--ok);font-weight:600}
-.faq details[open]>p,.lines[open]>:not(summary),.pay[open]>form,.q+.q,.loss-act,.status:not(:empty){animation:rise .28s var(--out)}
-.wait{opacity:0;transform:translateY(18px)}
-.wait.in{opacity:1;transform:none;transition:opacity .5s var(--out),transform .5s var(--out)}
-/* Продукти забирають шматок за шматком, і лише тоді видно суми. */
-.pie path,.pie p{transition:opacity .4s var(--out),transform .4s var(--out)}
+.faq details[open]>p,.lines[open]>:not(summary),.pay[open]>form,.q+.q,.loss-act,.status:not(:empty){animation:rise .2s var(--out)}
+/* Продукти забирають шматок за шматком. Суми поверх піци видно одразу. */
+.pie path{transition:opacity .3s var(--out)}
 .pie.hold path{opacity:0}
-.pie.hold p{opacity:0;transform:translateY(12px)}
-.pie path:nth-of-type(1){transition-delay:.25s}.pie path:nth-of-type(2){transition-delay:.5s}.pie path:nth-of-type(3){transition-delay:.75s}
-.pie-cost{transition-delay:1s!important}.pie-mine{transition-delay:1.15s!important}
+.pie path:nth-of-type(2){transition-delay:75ms}.pie path:nth-of-type(3){transition-delay:.15s}
 /* Тиждень проходить сам: день, лінія, наступний день. */
-.days li::before,.days li::after{transition:transform .35s var(--out),opacity .35s var(--out);transform-origin:50% 0}
+.days li::before,.days li::after{transition:transform .3s var(--out),opacity .3s var(--out);transform-origin:50% 0}
 .days li::before{transform-origin:50% 50%}
 .days.hold li::before{opacity:0;transform:scale(.5)}
 .days.hold li::after{transform:scaleY(0)}
-.days li:nth-child(1)::after{transition-delay:.15s}.days li:nth-child(2)::before{transition-delay:.4s}.days li:nth-child(2)::after{transition-delay:.55s}.days li:nth-child(3)::before{transition-delay:.8s}
+.days li:nth-child(2)::before,.days li:nth-child(2)::after{transition-delay:75ms}.days li:nth-child(3)::before{transition-delay:.15s}
 
 @media (hover:hover) and (pointer:fine){
   .btn:hover{background:var(--act-down)}
@@ -258,7 +256,6 @@ footer .micro{max-width:420px;color:var(--on-night)}
   .link:hover,.login:hover,.legal a:hover{text-decoration-thickness:2px}
 }
 @media (min-width:768px){
-  .shots li:nth-child(2).in{transition-delay:70ms}.shots li:nth-child(3).in{transition-delay:140ms}
   :root{--m:32px}
   .slices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0}
   .slices .title{margin-top:0;font-size:clamp(38px,5vw,64px)}
@@ -275,6 +272,7 @@ footer .micro{max-width:420px;color:var(--on-night)}
   .legal{flex-direction:row;justify-content:space-between;align-items:center}
   .end{padding-block:60px 64px}
   .m-buy{display:none}
+  .has-bar{padding-bottom:28px}
 }
 @media (min-width:960px){
   .try{padding-block:88px}
