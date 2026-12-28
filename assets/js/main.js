@@ -1,4 +1,4 @@
-import { track } from './pixel.js?v=20261224a';
+import { track } from './pixel.js?v=20261228a';
 
 // The payment form is folded away from newcomers. Letters and the app link to #price, so open it for them.
 const pay = document.getElementById('pay');

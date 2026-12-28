@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/calc", "destination": "/#try", "permanent": false },
+    { "source": "/:dish(pizza|burger|latte|shawarma|borsch|caesar)", "destination": "/#:dish", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/fonts/(.*)",

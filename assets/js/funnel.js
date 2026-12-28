@@ -1,6 +1,6 @@
 // Воронка: лічильник втрат і події для аналітики (Meta Pixel + Microsoft Clarity).
 
-import { funnel } from './pixel.js?v=20261224a';
+import { funnel } from './pixel.js?v=20261228a';
 
 // Microsoft Clarity: записи сесій і карти кліків. Порожній id — нічого не вантажиться.
 const CLARITY_ID = 'zt1vu2266w';
@@ -26,7 +26,7 @@ try { if (CLARITY_ID) window.clarity('set', 'variant', variant); } catch {}
 
 // ---------- які кнопки натискають ----------
 document.addEventListener('click', (e) => {
-  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/start"], [data-to-try]');
+  const a = e.target.closest && e.target.closest('a[href*="app.kuhnyavcifrah.shop/start"], [data-to-try], [data-cta]');
   if (a) {
     const sec = a.closest('section, header, .m-buy');
     const place = (sec && (sec.id || sec.className.split(' ')[0])) || 'other';

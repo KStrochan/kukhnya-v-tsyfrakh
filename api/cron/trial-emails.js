@@ -10,6 +10,8 @@ import { esc, letter, mailer } from '../_mail.js';
 
 const SUPPORT = 'hello@kuhnyavcifrah.shop';
 const PRICE = 'https://kuhnyavcifrah.shop/#price';
+// The same rounding as on the site; the bank converts at its own rate.
+const MONTH = '≈ 210 грн на місяць ($4.99)', YEAR = '≈ 1 510 грн на рік ($35.99)';
 
 const dateUk = (d) => new Date(d).toLocaleDateString('uk-UA', { timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long' });
 const p = (html) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.55">${html}</p>`;
@@ -67,18 +69,35 @@ export function compose(row) {
         : 'Ви ще не внесли жодної страви. Почніть з однієї, найпопулярнішої: 10 хвилин — і буде видно, скільки вона коштує насправді.';
     const html = letter(subject,
       p(esc(did)) +
-      p(`Пробний доступ діє до <b>${esc(dateUk(row.trial_ends_at))}</b>. Потім підписка: $4.99 на місяць або $35.99 на рік.`) +
+      p(`Пробний доступ діє до <b>${esc(dateUk(row.trial_ends_at))}</b>. Потім підписка: ${MONTH} або ${YEAR}.`) +
       button(app, 'Продовжити в застосунку') + footer);
-    const text = `${did}\n\nПробний доступ діє до ${dateUk(row.trial_ends_at)}. Потім підписка: $4.99 на місяць або $35.99 на рік.\n\n${app}\n\nЄ питання — просто відповідайте на цей лист.`;
+    const text = `${did}\n\nПробний доступ діє до ${dateUk(row.trial_ends_at)}. Потім підписка: ${MONTH} або ${YEAR}.\n\n${app}\n\nЄ питання — просто відповідайте на цей лист.`;
+    return { subject, text, html };
+  }
+
+  if (row.kind === 'feedback') {
+    const subject = 'Одне питання про «Кухню в цифрах»';
+    const reasons = [
+      'не вистачило часу внести страви',
+      'було незрозуміло, з чого почати',
+      'немає того, що мені потрібно (напишіть, чого саме)',
+      'дорого',
+      'просто дивився',
+    ];
+    const html = letter(subject,
+      p('Ваші 7 днів закінчилися, і ви не продовжили. Що завадило? Відповідайте на цей лист однією цифрою:') +
+      `<ol style="margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.55">${reasons.map((r) => `<li style="margin-bottom:6px">${esc(r)}</li>`).join('')}</ol>` +
+      p('Так ми зрозуміємо, що виправити. Усе, що ви внесли, збережено. Більше листів про пробний період не буде.'));
+    const text = `Ваші 7 днів закінчилися, і ви не продовжили. Що завадило? Відповідайте на цей лист однією цифрою:\n\n${reasons.map((r, i) => `${i + 1}. ${r}`).join('\n')}\n\nТак ми зрозуміємо, що виправити. Усе, що ви внесли, збережено. Більше листів про пробний період не буде.`;
     return { subject, text, html };
   }
 
   const subject = `Пробний доступ закінчується ${dateUk(row.trial_ends_at)}`;
   const html = letter(subject,
     p('Після цього змінювати дані вже не вийде, але все збережене залишиться: продукти, техкарти, ціни. Оформите підписку — продовжите з того ж місця.') +
-    p('Підписка — <b>$4.99 на місяць</b> або <b>$35.99 на рік</b> (виходить $3 на місяць). Оплата карткою, Apple Pay чи Google Pay. При оплаті вкажіть той самий email, з яким входите.') +
+    p(`Підписка: <b>${MONTH}</b> або <b>${YEAR}</b>, тобто ≈ 126 грн на місяць. Оплата карткою, Apple Pay чи Google Pay. При оплаті вкажіть той самий email, з яким входите.`) +
     button(PRICE, 'Оформити підписку') + footer);
-  const text = `Після цього змінювати дані вже не вийде, але все збережене залишиться. Оформите підписку — продовжите з того ж місця.\n\nПідписка — $4.99 на місяць або $35.99 на рік. При оплаті вкажіть той самий email, з яким входите.\n\n${PRICE}\n\nЄ питання — просто відповідайте на цей лист.`;
+  const text = `Після цього змінювати дані вже не вийде, але все збережене залишиться. Оформите підписку — продовжите з того ж місця.\n\nПідписка: ${MONTH} або ${YEAR}. При оплаті вкажіть той самий email, з яким входите.\n\n${PRICE}\n\nЄ питання — просто відповідайте на цей лист.`;
   return { subject, text, html };
 }
 

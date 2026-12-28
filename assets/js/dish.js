@@ -2,7 +2,7 @@
 // Далі всі кнопки сторінки несуть цю страву в застосунок, і там вона вже збережена.
 // Той самий перелік у тому самому порядку — у застосунку: src/lib/starter/index.ts. Міняєте тут — міняйте й там.
 // Рядок: назва, кількість для показу, частка від одиниці ціни, одиниця, ціна.
-import { funnel } from './pixel.js?v=20261224a';
+import { funnel } from './pixel.js?v=20261228a';
 
 const DISHES = {
   pizza: { label: 'Піца', name: 'Пепероні 30 см', price: 249, lines: [['Тісто для піци', '315 г', .315, 'кг', 30], ['Соус томатний', '80 г', .08, 'кг', 110], ['Моцарела', '130 г', .13, 'кг', 330], ['Пепероні', '60 г', .06, 'кг', 520], ['Базилік', '4 г', .004, 'кг', 750]] },
@@ -13,6 +13,8 @@ const DISHES = {
   caesar: { label: 'Цезар', name: 'Цезар з куркою', price: 195, lines: [['Куряче філе', '90 г', .09, 'кг', 190], ['Салат романо', '90 г', .09, 'кг', 160], ['Пармезан', '15 г', .015, 'кг', 700], ['Соус цезар', '40 г', .04, 'кг', 180], ['Сухарики', '20 г', .02, 'кг', 90]] },
 };
 const START = 'https://app.kuhnyavcifrah.shop/start';
+/** Поки страви немає, кнопки ведуть до калькулятора: спершу результат, email потім. */
+const NO_DISH = ['#try', 'Що лишається вам?', '10 секунд, без реєстрації', false];
 const TARGET = .3, EDGE = .35, STEP = 5, PER_DAY = 10;
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -100,15 +102,15 @@ function close() {
   pickView.hidden = false; priceView.hidden = true;
   root.classList.remove('picking');
   [h1.textContent, mineEl.textContent] = question;
-  links(START, '7 днів безкоштовно', 'Лише email, без картки', false);
+  links(...NO_DISH);
 }
 
 function links(url, bar, sub, ready) {
   document.querySelectorAll('[data-save]').forEach((a) => { a.href = url; });
   document.querySelectorAll('[data-cta]').forEach((a) => {
     a.href = url;
-    if (a.closest('.m-buy')) a.textContent = ready ? 'Зберегти' : 'Спробувати';
-    else a.textContent = ready ? 'Зберегти розрахунок' : 'Спробувати безкоштовно';
+    if (a.closest('.m-buy')) a.textContent = ready ? 'Зберегти' : 'Порахувати';
+    else a.textContent = ready ? 'Зберегти розрахунок' : 'Почати зі своєї страви';
   });
   $('[data-bar]').textContent = bar;
   $('[data-bar-sub]').textContent = sub;
@@ -126,7 +128,7 @@ function render(ms = 260) {
     mineEl.textContent = 'Скільки з них ваші?';
     say.textContent = menu ? 'Впишіть ціну кожного продукту' : 'Впишіть свою ціну в меню';
     why.textContent = '';
-    links(START, '7 днів безкоштовно', 'Лише email, без картки', false);
+    links(...NO_DISH);
     return;
   }
   const cost = kop(d.lines.reduce((s, l, i) => s + l[2] * costs[i], 0)), mine = kop(menu - cost), fc = cost / menu;
@@ -151,8 +153,12 @@ function touch() {
   render();
 }
 
-// Кнопка першого екрана веде до калькулятора, не міняючи адреси: інакше обрана страва скинулась би.
-$('[data-to-try]').addEventListener('click', (e) => { e.preventDefault(); place.scrollIntoView(); });
+// Кнопки ведуть до калькулятора, не міняючи адреси: інакше обрана страва скинулась би.
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('a[href="#try"]:not(.skip)')) return;
+  e.preventDefault();
+  place.scrollIntoView();
+});
 
 const toTop = () => { if (tool.getBoundingClientRect().top < 0) place.scrollIntoView(); };
 

@@ -22,7 +22,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261228a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,11 +55,11 @@
     <div class="wrap hero-text">
       <h1 class="big"><span data-hook>Програма, яка рахує</span> <em data-hook-2>собівартість страв</em></h1>
       <p class="hero-sub" data-sub>«Кухня в цифрах» створена для ресторанів, кафе, кав'ярень і піцерій. Ви вписуєте ціни з накладних, а вона показує, скільки коштує кожна страва і скільки з неї лишається вам.</p>
-      <div class="go"><a class="btn" href="#try" data-to-try>Спробувати безкоштовно</a>
-        <p class="micro" data-go-note>Порахуйте свою страву за 10 секунд</p></div>
+      <div class="go"><a class="btn" href="#try" data-to-try>Порахувати свою страву</a>
+        <p class="micro" data-go-note>За 10 секунд, без реєстрації</p></div>
     </div>
   </section>
-  <script src="assets/js/variant.js?v=20261224a"></script>
+  <script src="assets/js/variant.js?v=20261228a"></script>
 
   <section class="try" id="try">
     <div class="wrap hero-grid">
@@ -72,8 +72,7 @@
           <div data-view="pick">
             <h2 class="ask">Що ви продаєте?</h2>
             <div class="tiles"><button type="submit" name="d" value="pizza"><svg aria-hidden="true"><use href="#i-pizza"/></svg>Піца</button><button type="submit" name="d" value="burger"><svg aria-hidden="true"><use href="#i-burger"/></svg>Бургер</button><button type="submit" name="d" value="latte"><svg aria-hidden="true"><use href="#i-latte"/></svg>Лате</button><button type="submit" name="d" value="shawarma"><svg aria-hidden="true"><use href="#i-shawarma"/></svg>Шаурма</button><button type="submit" name="d" value="borsch"><svg aria-hidden="true"><use href="#i-borsch"/></svg>Борщ</button><button type="submit" name="d" value="caesar"><svg aria-hidden="true"><use href="#i-caesar"/></svg>Цезар</button></div>
-            <a class="btn" href="https://app.kuhnyavcifrah.shop/start">Спробувати безкоштовно</a>
-            <p class="micro">7 днів, лише email, без картки</p>
+            <a class="link other" href="https://app.kuhnyavcifrah.shop/start">Моєї страви тут немає</a>
           </div>
           <div data-view="price" hidden>
             <div class="picked"><svg aria-hidden="true"><use data-icon href="#i-pizza"/></svg><b data-name></b><button type="button" class="link" data-back>Інша страва</button></div>
@@ -165,7 +164,7 @@
       </ol>
       <p class="founder"><b>Перші 50 закладів фіксують цю ціну.</b> Якщо згодом її піднімемо, для вас вона не зміниться, поки підписка активна.</p>
       <p class="fx">$4.99 на місяць або $35.99 на рік (≈ 126 грн на місяць). Банк переведе з гривні за своїм курсом.</p>
-      <a class="btn" href="https://app.kuhnyavcifrah.shop/start" data-cta>Спробувати безкоштовно</a>
+      <a class="btn" href="#try" data-cta>Почати зі своєї страви</a>
       <details class="pay" id="pay">
         <summary>Вже користуєтесь? Оплатити доступ</summary>
         <form id="orderForm" novalidate>
@@ -202,17 +201,17 @@
 <footer class="has-bar">
   <div class="wrap end">
     <h2 class="title">Спробуйте 7 днів. <em>Вирішите потім</em></h2>
-    <a class="btn" href="https://app.kuhnyavcifrah.shop/start" data-cta>Спробувати безкоштовно</a>
+    <a class="btn" href="#try" data-cta>Почати зі своєї страви</a>
     <p class="micro">7 днів, лише email, без картки</p>
   </div>
   <div class="wrap legal"><span>© 2026 Кухня в цифрах</span><span><a href="mailto:hello@kuhnyavcifrah.shop">hello@kuhnyavcifrah.shop</a> <a href="https://www.instagram.com/kuhnya_v_cifrah/" target="_blank" rel="noopener">Instagram</a> <a href="https://app.kuhnyavcifrah.shop/install">Встановити на телефон</a> <a href="/oferta">Умови користування</a> <a href="/privacy">Політика конфіденційності</a></span></div>
 </footer>
 
-<div class="m-buy" aria-hidden="true"><p><b data-bar>7 днів безкоштовно</b><small data-bar-sub>Лише email, без картки</small></p><a class="btn" href="https://app.kuhnyavcifrah.shop/start" tabindex="-1" data-cta>Спробувати</a></div>
+<div class="m-buy" aria-hidden="true"><p><b data-bar>Що лишається вам?</b><small data-bar-sub>10 секунд, без реєстрації</small></p><a class="btn" href="#try" tabindex="-1" data-cta>Порахувати</a></div>
 
-<script type="module" src="assets/js/pixel.js?v=20261224a"></script>
-<script type="module" src="assets/js/main.js?v=20261224a"></script>
-<script type="module" src="assets/js/dish.js?v=20261224a"></script>
-<script type="module" src="assets/js/funnel.js?v=20261224a"></script>
+<script type="module" src="assets/js/pixel.js?v=20261228a"></script>
+<script type="module" src="assets/js/main.js?v=20261228a"></script>
+<script type="module" src="assets/js/dish.js?v=20261228a"></script>
+<script type="module" src="assets/js/funnel.js?v=20261228a"></script>
 </body>
 </html>
